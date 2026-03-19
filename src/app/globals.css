@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #0F172A;
+  --foreground: #F8FAFC;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+@layer components {
+  .card {
+    @apply bg-surface rounded-2xl p-4 shadow-lg;
+  }
+  
+  .btn-primary {
+    @apply bg-emergency text-white font-semibold py-3 px-6 rounded-xl 
+           active:scale-95 transition-transform duration-200;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface border border-text-secondary/20 text-text-primary font-medium
+           py-3 px-6 rounded-xl active:scale-95 transition-transform duration-200;
+  }
+  
+  .input-field {
+    @apply bg-surface border border-text-secondary/20 rounded-xl px-4 py-3
+           text-text-primary placeholder:text-text-secondary/50 outline-none
+           focus:border-emergency/50 transition-colors;
+  }
+  
+  .tab-active {
+    @apply text-emergency;
+  }
+  
+  .tab-inactive {
+    @apply text-text-secondary;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50% { box-shadow: 0 0 20px 4px rgba(239, 68, 68, 0.6); }
+}
+
+.pulse-emergency {
+  animation: pulse-glow 2s infinite;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 2px;
+}
